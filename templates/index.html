@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Enhanced Traffic Management System for Smart Cities</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>AI-Enhanced Traffic Management System for Smart Cities</h1>
+        <form method="POST">
+            {% if error_message %}
+                <p class="error">{{ error_message }}</p>
+            {% endif %}
+            <div class="input-group">
+                {% for feature in features %}
+                    <label for="{{ feature }}">{{ feature.replace('_', ' ') }}:</label>
+                    <input type="text" id="{{ feature }}" name="{{ feature }}" required><br>
+                {% endfor %}
+            </div>
+            <button type="submit">Predict</button>
+        </form>
+        {% if result %}
+            <p class="result">{{ result }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
